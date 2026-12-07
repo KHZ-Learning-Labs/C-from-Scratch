@@ -43,7 +43,7 @@ flowchart LR
 
 - **Content generation.** The development pipeline compiles C examples with GCC, compares program output with lesson expectations and checks reference solutions and exercise starters. It also uses sanitizers where the exercise requires them.
 - **Browser regression coverage.** The project includes checks for language and viewport rendering, exercise and game interactions, offline navigation, accessibility and PDF output.
-- **V1.9.8 baseline.** For this case study, both local release archives passed ZIP integrity and SHA-256 verification. All 919 deployed-site files matched their counterparts in the source package byte for byte. The release consistency check and flashcard scheduling test passed.
+- **V1.9.8 baseline.** For this case study, both local release archives passed ZIP integrity and SHA-256 verification. All 919 deployed-site files matched their counterparts in the source package byte for byte. The release consistency check and flashcard scheduling test passed. Chromium rendered the introductory lesson and games in all three languages, then reopened the cached app and an English lesson offline.
 
 ## About this repository
 
