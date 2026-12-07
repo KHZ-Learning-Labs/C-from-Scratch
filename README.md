@@ -1,36 +1,52 @@
-<div align="center">
+<p align="center"><img src="assets/c-mark.svg" width="72" height="72" alt=""></p>
 
-# C from Scratch
+<h1 align="center">C from Scratch</h1>
 
-**Learn C programming. Understand how it works.**
+<p align="center"><strong>Learn C by watching what each line does.</strong><br>Arabic · English · Simplified Chinese<br><a href="https://c-from-scratch.pages.dev/">Open the learning platform</a></p>
 
-Interactive learning experience · Arabic · English · Chinese
+## The learning problem
 
-[Explore the live platform](https://c-from-scratch.pages.dev/)
-
-</div>
-
----
-
-## Overview
-
-C from Scratch is an educational platform developed by Khalid Alzahrani under KHZ Learning Labs, designed to make C programming concepts easier to explore through interactive examples and visual explanations.
+A beginner can read a C program and see its final output without seeing how execution reached it. C from Scratch makes that intermediate state visible. Its lessons connect syntax to control flow, variable values, memory and output so learners can predict what code will do and check their reasoning.
 
 ## Learning experience
 
-- Structured lessons and programming examples.
-- Visual explanations of memory and program execution.
-- Interactive exercises, learning games and flashcards.
-- Multilingual learning and offline access.
+| Feature | How learners use it |
+| --- | --- |
+| Execution and memory traces | Step through examples and inspect the current line, variable values and output as they change. |
+| Practice | Work through interactive coding exercises and quizzes. The browser sends live compiler requests to Compiler Explorer when a connection is available. |
+| Games and flashcards | Reinforce concepts through learning games and revisit cards using spaced review. |
+| Three languages | Switch among Arabic, English and Simplified Chinese. |
+| Offline reading | After an online visit, the service worker can reopen the cached app and previously loaded lesson content. Live compiler requests require internet access. |
 
-## Engineering approach
+## Screenshots
 
-The platform uses a static web architecture. Educational content is generated and checked using compiler-based validation. Development tooling and source archives are maintained separately in a private repository.
+![Arabic home page with the introductory C execution and memory demonstration](assets/home-ar.png)
 
-## Project status
+![English introductory lesson with its learning objectives and link to the interactive example](assets/lesson-en.png)
 
-The live platform is available at [c-from-scratch.pages.dev](https://c-from-scratch.pages.dev/). This repository is a public project showcase, not a source distribution. Detailed case-study evidence and media will be added after review.
+## Architecture
 
-## Author
+Python tools generate lessons, search data and static lesson pages. The deployed application is a static HTML, CSS and JavaScript site on Cloudflare Pages. A versioned service worker caches core assets and lesson content in the browser. The interactive runtime sends live compilation requests to Compiler Explorer.
 
-[Khalid Alzahrani](https://github.com/kxx07) · [LinkedIn](https://www.linkedin.com/in/khalid-zahrani-/) · [KHZ Learning Labs](https://github.com/KHZ-Learning-Labs)
+```mermaid
+flowchart LR
+    Author[Lesson content and C examples] --> Build[Python generation and GCC checks]
+    Build --> Pages[Static files on Cloudflare Pages]
+    Pages --> Browser[Browser lessons and practice]
+    Browser <--> Cache[Service worker and browser cache]
+    Browser --> Compiler[Compiler Explorer for live compilation]
+    classDef accent fill:#0d55af,stroke:#397fda,color:#fff
+    class Build,Browser accent
+```
+
+## Testing and verification
+
+- **Content generation.** The development pipeline compiles C examples with GCC, compares program output with lesson expectations and checks reference solutions and exercise starters. It also uses sanitizers where the exercise requires them.
+- **Browser regression coverage.** The project includes checks for language and viewport rendering, exercise and game interactions, offline navigation, accessibility and PDF output.
+- **V1.9.8 baseline.** For this case study, both local release archives passed ZIP integrity and SHA-256 verification. All 919 deployed-site files matched their counterparts in the source package byte for byte. The release consistency check and flashcard scheduling test passed.
+
+## About this repository
+
+This public showcase contains documentation and selected screenshots. The complete source, build tools and internal tests are kept private.
+
+Created by [Khalid Alzahrani](https://github.com/kxx07) at [KHZ Learning Labs](https://github.com/KHZ-Learning-Labs). [LinkedIn](https://www.linkedin.com/in/khalid-zahrani-/).
