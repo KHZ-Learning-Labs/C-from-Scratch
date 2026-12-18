@@ -45,8 +45,12 @@ flowchart LR
 - **Browser regression coverage.** The project includes checks for language and viewport rendering, exercise and game interactions, offline navigation, accessibility and PDF output.
 - **V1.9.8 baseline.** For this case study, both local release archives passed ZIP integrity and SHA-256 verification. All 919 deployed-site files matched their counterparts in the source package byte for byte. The release consistency check and flashcard scheduling test passed. Chromium rendered the introductory lesson and games in all three languages, then reopened the cached app and an English lesson offline.
 
+## Course source
+
+The content is organized according to the course High-Level Language Programming, taught by Associate Professor Yu Zhang, Faculty of Computing, Harbin Institute of Technology (Fall 2026). The chapters, examples, homework assignments and labs are based on her lecture notes, assignments and other course materials, which are used for educational purposes with acknowledgment. The explanations, translations, step-by-step traces and site design were prepared by Khalid Alzahrani.
+
 ## About this repository
 
 This public showcase contains documentation and selected screenshots. The complete source, build tools and internal tests are kept private.
 
-Created by [Khalid Alzahrani](https://github.com/kxx07) at [KHZ Learning Labs](https://github.com/KHZ-Learning-Labs). [LinkedIn](https://www.linkedin.com/in/khalid-zahrani-/).
+Created by [Khalid Alzahrani](https://github.com/kxx07) at [KHZ Learning Labs](https://github.com/KHZ-Learning-Labs). [LinkedIn](https://www.linkedin.com/in/khalid-zahrani-/) · [Personal website](https://kzahrani.com/).
